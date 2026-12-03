@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ company_name or 'GPS' }} Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header>
+  <strong>📍 {{ company_name or 'GPS Attendance' }}</strong>
+  {% if g.user %}
+  <nav>
+    {% if g.user.role == 'admin' %}
+      <a href="{{ url_for('dashboard') }}">Attendance</a>
+      <a href="{{ url_for('employees') }}">Employees</a>
+      <a href="{{ url_for('office') }}">Office GPS</a>
+    {% else %}
+      <a href="{{ url_for('my_attendance') }}">My attendance</a>
+    {% endif %}
+    <a href="{{ url_for('password') }}">Password</a>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="link">Log out</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ cat }}">{{ msg }}</p>
+  {% endfor %}
+  {% block body %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

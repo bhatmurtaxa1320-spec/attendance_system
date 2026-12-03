@@ -1,0 +1,29 @@
+GPS ATTENDANCE SYSTEM - SHURU KAISE KAREIN
+
+A) COMPUTER PAR CHALANA (Windows)
+1. Zip ko extract (unzip) karein.
+2. python.org se Python install karein. "Add Python to PATH" par tick karein.
+3. run_windows.bat par double-click karein. Pehli baar internet chahiye.
+4. Browser mein http://127.0.0.1:5000 khulega.
+   (Page na khule to kuch second baad refresh karein.)
+5. Kaali window band na karein. Band karte hi website ruk jayegi.
+
+B) PEHLI BAAR SETUP
+1. Company ka naam likhein. Yeh PERMANENT hai, spelling dhyan se check karein.
+2. Admin ka naam, username aur password banayein. Password yaad rakhein.
+3. "Office GPS" mein office ki location, radius aur late time set karein.
+4. "Employees" mein har employee ka username aur password banayein.
+
+C) ROZ KA KAAM
+Employee: login karein, "Check In" dabayein, jaate waqt "Check Out".
+Admin: "Attendance" page par haazri dekhein ya khud set karein.
+       "Download month (CSV)" se mahine ki report Excel mein kholein.
+
+D) EMPLOYEES KE PHONE PAR
+Phone par GPS sirf HTTPS website par chalta hai. Website ko online daalne ke
+liye VERCEL_GUIDE.txt padhein.
+
+E) DATA SAMBHALNA
+Computer par data aur company ka naam "attendance.db" file mein rehta hai.
+Vercel par yeh online Postgres database mein rehta hai.
+Is file ka backup rakhein. Ise delete na karein.

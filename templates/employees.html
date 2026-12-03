@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Add employee</h1>
+  <form method="post" class="row">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input name="name" placeholder="Full name" required>
+    <input name="department" placeholder="Department">
+    <input name="username" placeholder="Username" required autocomplete="off">
+    <input type="password" name="password" placeholder="Password (6+)" minlength="6" required autocomplete="new-password">
+    <button>Add</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Employees</h2>
+  <div class="scroll"><table>
+    <tr><th>Name</th><th>Username</th><th>Department</th><th>State</th><th>Actions</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.name }}</td><td>{{ r.username }}</td><td>{{ r.department }}</td>
+      <td>{{ 'Active' if r.active else 'Disabled' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('update_employee', uid=r.id) }}" class="row">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <input type="password" name="password" placeholder="New password" autocomplete="new-password">
+          <button name="action" value="reset">Reset</button>
+          <button name="action" value="toggle" class="secondary">{{ 'Disable' if r.active else 'Enable' }}</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="5">No employees yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}

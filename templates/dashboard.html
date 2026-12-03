@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>Attendance for {{ day }}</h1>
+  <form method="get" class="row">
+    <input type="date" name="day" value="{{ day }}" aria-label="Date">
+    <button>Show</button>
+    <a class="button" href="{{ url_for('export', day=day) }}">Download month (CSV)</a>
+  </form>
+  {% if not s.office_lat %}
+    <p class="flash error">Set the <a href="{{ url_for('office') }}">office location</a> so employees can check in.</p>
+  {% endif %}
+  <div class="stats">
+    {% for k, v in counts.items() %}<div><b>{{ v }}</b>{{ k }}</div>{% endfor %}
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Employee</th><th>In</th><th>Out</th><th>GPS</th><th>Set attendance</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.name }}<br><small>{{ r.department }}</small></td>
+      <td>{{ r.check_in or '—' }}</td>
+      <td>{{ r.check_out or '—' }}</td>
+      <td>
+        {% if r.in_lat is not none %}<a target="_blank" rel="noopener" href="https://www.google.com/maps?q={{ r.in_lat }},{{ r.in_lng }}">In ({{ r.in_dist|round|int }} m)</a><br>{% endif %}
+        {% if r.out_lat is not none %}<a target="_blank" rel="noopener" href="https://www.google.com/maps?q={{ r.out_lat }},{{ r.out_lng }}">Out ({{ r.out_dist|round|int }} m)</a>{% endif %}
+      </td>
+      <td>
+        <form method="post" action="{{ url_for('mark') }}" class="row">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="day" value="{{ day }}">
+          <input type="hidden" name="user_id" value="{{ r.uid }}">
+          <select name="status" required aria-label="Status for {{ r.name }}">
+            <option value="">Not marked</option>
+            {% for st in statuses %}<option {{ 'selected' if r.status == st }}>{{ st }}</option>{% endfor %}
+          </select>
+          <input name="note" value="{{ r.note or '' }}" placeholder="Note" maxlength="200">
+          <button>Save</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="5">No employees yet. Add them on the Employees page.</td></tr>{% endfor %}
+  </table></div>
+</section>
+<section class="card">
+  <h2>Check-in map</h2>
+  <div id="map">Map needs an internet connection.</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+if (window.L) {
+  const points = {{ points|tojson }};
+  const s = {{ s|tojson }};
+  const office = s.office_lat ? [+s.office_lat, +s.office_lng] : null;
+  const el = document.getElementById('map');
+  el.textContent = '';
+  const map = L.map(el).setView(office || [22.5, 79], office ? 16 : 4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap'}).addTo(map);
+  if (office) L.circle(office, {radius: +s.radius}).addTo(map).bindPopup('Office area');
+  points.forEach(p => {
+    const label = document.createElement('span');
+    label.textContent = p.name + ' — ' + p.time;
+    L.circleMarker([p.lat, p.lng], {radius: 7, color: '#c2410c'}).addTo(map).bindPopup(label);
+  });
+}
+</script>
+{% endblock %}

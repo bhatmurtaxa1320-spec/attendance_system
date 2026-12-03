@@ -1,0 +1,47 @@
+VERCEL PAR WEBSITE KAISE CHADHAYEIN
+
+Chahiye: GitHub account aur Vercel account.
+
+1) GITHUB PAR CODE DAALEIN
+   - Zip ko extract karein.
+   - github.com > New repository > naam dein > PRIVATE chunein > Create.
+   - "uploading an existing file" par click karein.
+   - attendance_system folder KE ANDAR ki saari files aur folders drag karein.
+     app.py aur requirements.txt repository mein sabse upar dikhni chahiye.
+   - attendance.db ya .secret_key file kabhi upload na karein.
+   - "Commit changes" dabayein.
+
+2) VERCEL PAR IMPORT KAREIN
+   - vercel.com par GitHub se login karein.
+   - Add New > Project > apni repository Import karein.
+   - Environment Variables mein add karein:
+       Name : SECRET_KEY
+       Value: 40 se zyada random letters aur numbers (kisi ko na batayein)
+   - Deploy dabayein. Database judne se pehle website ERROR degi, yeh normal hai.
+
+3) DATABASE JODEIN (Neon Postgres)
+   - Project > Storage > Neon chunein > database banayein.
+   - Use isi project se Connect karein. Custom prefix khali rakhein.
+   - Project > Settings > Environment Variables mein DATABASE_URL dikhna chahiye.
+
+4) DOBARA DEPLOY KAREIN
+   - Deployments > sabse upar wali deployment > ... > Redeploy.
+   - Apna https://....vercel.app link kholein.
+
+5) COMPANY KO LINK DEIN
+   - Pehli baar kholne wala company ka naam aur admin account banata hai.
+     Naam permanent hai, isliye yeh company ko khud bharne dein aur
+     link milte hi turant bharne ko kahein.
+
+HAR NAYI COMPANY KE LIYE
+   Alag Vercel project aur ALAG database banayein. Ek hi database do companies
+   ko na dein, warna dono ka data aur naam ek ho jayega.
+
+DHYAN DEIN
+   - Vercel ka free (Hobby) plan commercial use ke liye nahi hota; company ke
+     liye Vercel ki terms check karke paid plan lein.
+   - Neon ke plan ki storage aur usage limit bhi check karein.
+
+ERROR AAYE TO
+   Project > Logs kholein. "DATABASE_URL is missing" ya "SECRET_KEY is missing"
+   likha ho to woh variable add karke Redeploy karein.

@@ -1,0 +1,4 @@
+attendance.db
+.secret_key
+__pycache__/
+.env

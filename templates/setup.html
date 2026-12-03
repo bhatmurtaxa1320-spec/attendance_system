@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card narrow">
+  <h1>Create admin account</h1>
+  <p>First-time setup. This account manages employees and attendance.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Company name<input name="company_name" maxlength="60" required></label>
+    <p><small>Check the spelling. The company name is permanent and cannot be changed later.</small></p>
+    <label>Your name<input name="name" required></label>
+    <label>Username<input name="username" required autocomplete="username"></label>
+    <label>Password (6+ characters)<input type="password" name="password" minlength="6" required></label>
+    <button>Create account</button>
+  </form>
+</section>
+{% endblock %}

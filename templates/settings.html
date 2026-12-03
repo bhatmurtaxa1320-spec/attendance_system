@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card narrow">
+  <h1>Office GPS settings</h1>
+  <p>Stand at the office and press "Use my current location", or type the coordinates from Google Maps.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button type="button" class="secondary" id="here">Use my current location</button>
+    <p id="gps" aria-live="polite"></p>
+    <label>Office latitude<input name="office_lat" id="lat" type="number" step="any" value="{{ s.office_lat }}" required></label>
+    <label>Office longitude<input name="office_lng" id="lng" type="number" step="any" value="{{ s.office_lng }}" required></label>
+    <label>Allowed radius (metres)<input name="radius" type="number" min="1" value="{{ s.radius }}" required></label>
+    <label>Weakest GPS accuracy accepted (metres)<input name="max_accuracy" type="number" min="1" value="{{ s.max_accuracy }}" required></label>
+    <label>Mark as late after<input name="late_after" type="time" value="{{ s.late_after }}" required></label>
+    <button>Save settings</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('here').onclick = () => {
+  const msg = document.getElementById('gps');
+  if (!window.isSecureContext || !navigator.geolocation) { msg.textContent = 'GPS needs HTTPS or localhost.'; return; }
+  msg.textContent = 'Getting location…';
+  navigator.geolocation.getCurrentPosition(p => {
+    document.getElementById('lat').value = p.coords.latitude.toFixed(6);
+    document.getElementById('lng').value = p.coords.longitude.toFixed(6);
+    msg.textContent = 'Filled in (accuracy ±' + Math.round(p.coords.accuracy) + ' m). Press Save.';
+  }, e => msg.textContent = 'Location failed: ' + e.message, {enableHighAccuracy: true, timeout: 20000});
+};
+</script>
+{% endblock %}
