@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f4;color:#17252a}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;background:#0f4c47;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+nav a{color:#fff;text-decoration:none}
+nav form{margin:0}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px #0001}
+.narrow{max-width:460px;margin-left:auto;margin-right:auto}
+h1{font-size:1.4rem;margin-top:0}h2{font-size:1.15rem;margin-top:0}
+label{display:block;margin-bottom:12px;font-weight:600}
+input,select{font:inherit;padding:8px 10px;border:1px solid #b8c7c4;border-radius:8px;max-width:100%}
+label input{display:block;width:100%;margin-top:4px;font-weight:400}
+button,.button{font:inherit;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5}
+button.secondary{background:#64748b}
+button.link{background:none;padding:0}
+button.big{width:100%;padding:18px;font-size:1.25rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.flash{padding:10px 14px;border-radius:8px}
+.flash.ok{background:#dcfce7;color:#14532d}
+.flash.error{background:#fee2e2;color:#7f1d1d}
+.tag{background:#ccfbf1;padding:2px 10px;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0}
+.stats div{background:#f0fdfa;border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-size:1.6rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e2e8e6;vertical-align:top}
+#map{height:360px;border-radius:10px;background:#e2e8e6}
+.monthbar{justify-content:space-between;margin-top:16px}
+.monthbar h2{margin:0}
+.cal{table-layout:fixed;min-width:640px}
+.cal td{height:84px;border:1px solid #e2e8e6;font-size:.85rem}
+.cal .off{color:#94a3b8;background:#f8fafc}
+.cal .now{outline:3px solid #0f766e;outline-offset:-3px}
+.cal .Present{background:#dcfce7}
+.cal .Late{background:#fef9c3}
+.cal .Half-Day{background:#ffedd5}
+.cal .Absent{background:#fee2e2}
+.cal .Leave{background:#e0e7ff}

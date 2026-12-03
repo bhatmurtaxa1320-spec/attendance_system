@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card narrow">
+  <h1>Hello, {{ g.user.name }}</h1>
+  <p>{{ today }} · Late after {{ s.late_after }} · Allowed radius {{ s.radius }} m</p>
+  {% if rec %}
+    <p>Status: <span class="tag">{{ rec.status }}</span><br>
+    In: {{ rec.check_in or '—' }} · Out: {{ rec.check_out or '—' }}</p>
+  {% endif %}
+  {% set action = 'in' if not rec else ('out' if rec.check_in and not rec.check_out else '') %}
+  {% if action %}
+    <form method="post" action="{{ url_for('punch') }}" id="punch">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{{ action }}">
+      <input type="hidden" name="lat"><input type="hidden" name="lng"><input type="hidden" name="accuracy">
+      <button class="big">{{ 'Check In' if action == 'in' else 'Check Out' }}</button>
+    </form>
+    <p id="gps" aria-live="polite">Your location is read only when you press the button.</p>
+  {% else %}
+    <p>Nothing more to do today.</p>
+  {% endif %}
+</section>
+<section class="card">
+  <h2>Recent records</h2>
+  <div class="scroll"><table>
+    <tr><th>Date</th><th>Status</th><th>In</th><th>Out</th><th>Note</th></tr>
+    {% for r in history %}
+      <tr><td>{{ r.day }}</td><td>{{ r.status }}</td><td>{{ r.check_in or '—' }}</td>
+          <td>{{ r.check_out or '—' }}</td><td>{{ r.note }}</td></tr>
+    {% else %}<tr><td colspan="5">No records yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const form = document.getElementById('punch');
+if (form) form.addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = document.getElementById('gps'), btn = form.querySelector('button');
+  if (!window.isSecureContext || !navigator.geolocation) {
+    msg.textContent = 'GPS needs HTTPS (or localhost). Open the site using its https:// address.';
+    return;
+  }
+  btn.disabled = true;
+  msg.textContent = 'Getting your location…';
+  navigator.geolocation.getCurrentPosition(p => {
+    form.lat.value = p.coords.latitude;
+    form.lng.value = p.coords.longitude;
+    form.accuracy.value = p.coords.accuracy;
+    form.submit();
+  }, err => {
+    btn.disabled = false;
+    msg.textContent = 'Location failed: ' + err.message + '. Turn on GPS and allow location access.';
+  }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
+});
+</script>
+{% endblock %}

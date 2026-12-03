@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Attendance calendar</h1>
+  {% if not emp %}
+    <p>No employees yet. Add them on the <a href="{{ url_for('employees') }}">Employees</a> page.</p>
+  {% else %}
+  <form method="get" class="row">
+    <select name="uid" aria-label="Employee">
+      {% for p in people %}<option value="{{ p.id }}" {{ 'selected' if p.id == emp.id }}>{{ p.name }}</option>{% endfor %}
+    </select>
+    <input type="month" name="month" value="{{ month }}" min="{{ low }}" max="{{ high }}" aria-label="Month">
+    <button>Show</button>
+  </form>
+  <div class="row monthbar">
+    {% if prev %}<a class="button" href="{{ url_for('calendar_view', uid=emp.id, month=prev) }}">&larr; Previous</a>{% endif %}
+    <h2>{{ emp.name }} &middot; {{ title }}</h2>
+    {% if next %}<a class="button" href="{{ url_for('calendar_view', uid=emp.id, month=next) }}">Next &rarr;</a>{% endif %}
+  </div>
+  <div class="stats">
+    {% for k, v in counts.items() %}<div><b>{{ v }}</b>{{ k }}</div>{% endfor %}
+  </div>
+  <div class="scroll"><table class="cal">
+    <tr>{% for d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}<th>{{ d }}</th>{% endfor %}</tr>
+    {% for week in weeks %}
+    <tr>
+      {% for c in week %}
+        {% if not c %}<td></td>
+        {% else %}
+        <td class="{{ 'off' if not c.active }} {{ 'now' if c.today }} {{ c.rec.status|replace(' ', '-') if c.rec }}">
+          {% if c.active %}
+            <a href="{{ url_for('dashboard', day=c.iso) }}"><b>{{ c.num }}</b></a>
+            <div>{{ c.rec.status if c.rec else 'Not marked' }}</div>
+            {% if c.rec and c.rec.check_in %}<small>{{ c.rec.check_in }} - {{ c.rec.check_out or '...' }}</small>{% endif %}
+          {% else %}<b>{{ c.num }}</b>{% endif %}
+        </td>
+        {% endif %}
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table></div>
+  <p><small>Calendar starts on {{ first }}. Press a date to set or correct attendance.</small></p>
+  {% endif %}
+</section>
+{% endblock %}
